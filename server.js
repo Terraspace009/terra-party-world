@@ -289,6 +289,11 @@ function clamp(value, min, max) {
   return Math.max(min, Math.min(max, value));
 }
 
+// Fallback route for frontend
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
 server.listen(PORT, HOST, () => {
   console.log(`Neon party room running at http://${HOST}:${PORT}`);
 });
