@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Vector Party</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main id="landing" class="landing">
+      <section class="join-shell">
+        <div class="brand-block">
+          <p class="eyebrow">Self-hosted virtual venue</p>
+          <h1>Neon Vector</h1>
+          <p class="tagline">A realtime cyber club prototype for DJs, avatars, chat, reactions, and shared stage visuals.</p>
+        </div>
+        <form id="joinForm" class="join-panel">
+          <label>
+            Display name
+            <input id="displayName" name="displayName" maxlength="24" autocomplete="name" placeholder="Nova" required />
+          </label>
+          <label>
+            Room code
+            <input id="roomCode" name="roomCode" maxlength="16" value="AFTERGLOW" required />
+          </label>
+          <fieldset>
+            <legend>Role</legend>
+            <div class="role-grid">
+              <label class="role-card">
+                <input type="radio" name="role" value="guest" checked />
+                <span>Guest</span>
+              </label>
+              <label class="role-card">
+                <input type="radio" name="role" value="dj" />
+                <span>DJ</span>
+              </label>
+              <label class="role-card">
+                <input type="radio" name="role" value="visual" />
+                <span>Visual Artist</span>
+              </label>
+            </div>
+          </fieldset>
+          <button type="submit" class="primary-button">Join Party</button>
+        </form>
+      </section>
+    </main>
+
+    <section id="app" class="app hidden">
+      <canvas id="world"></canvas>
+      <video id="stageVideo" class="hidden" autoplay playsinline muted></video>
+      <audio id="djAudio" autoplay controls></audio>
+
+      <div class="top-hud">
+        <div>
+          <span id="roomBadge">ROOM</span>
+          <strong id="userBadge">Guest</strong>
+          <span id="scoreBadge">Score 0</span>
+        </div>
+        <div class="meters">
+          <label>
+            Crowd energy
+            <meter id="crowdMeter" min="0" max="100" value="0"></meter>
+          </label>
+          <span id="connectionState">Offline</span>
+        </div>
+      </div>
+
+      <aside id="djPanel" class="control-panel hidden">
+        <header>
+          <p class="eyebrow">DJ console</p>
+          <h2>Audio Control</h2>
+        </header>
+        <label>Audio input <select id="audioDeviceSelect"><option value="">Default line-in / virtual cable</option></select></label>
+        <button id="refreshAudioDevices" class="panel-button">Refresh Audio Inputs</button>
+        <button id="startAudio" class="panel-button">Start Line-In Stream</button>
+        <label>Audio file <input id="djAudioFile" type="file" accept="audio/mpeg,audio/wav,audio/x-wav,.mp3,.wav" /></label>
+        <button id="streamAudioFile" class="panel-button">Stream MP3 / WAV</button>
+        <label>SoundCloud URL <input id="soundCloudUrl" type="url" placeholder="https://soundcloud.com/..." /></label>
+        <button id="openSoundCloud" class="panel-button">Open SoundCloud</button>
+        <button id="shareTabAudio" class="panel-button">Share Tab Audio</button>
+        <label>BPM <output id="bpmValue">128</output><input id="bpmSlider" type="range" min="60" max="190" value="128" /></label>
+        <label>Energy <output id="energyValue">65</output><input id="energySlider" type="range" min="0" max="100" value="65" /></label>
+        <div class="event-grid">
+          <button type="button" data-dj-event="bassDrop">Bass Drop</button>
+          <button type="button" data-dj-event="meteorShower">Meteor Shower</button>
+          <button type="button" data-dj-event="portalOpen">Portal Open</button>
+          <button type="button" data-dj-event="alienArrival">Alien Arrival</button>
+        </div>
+      </aside>
+
+      <aside id="visualPanel" class="control-panel visual-panel hidden">
+        <header>
+          <p class="eyebrow">Visual console</p>
+          <h2>Stage Control</h2>
+        </header>
+        <button id="shareScreen" class="panel-button">Share Visual Screen</button>
+        <label>Video file <input id="visualVideoFile" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" /></label>
+        <button id="streamVideoFile" class="panel-button">Stream Video File</button>
+        <label>Scene color <input id="sceneColor" type="color" value="#00f5ff" /></label>
+        <label class="switch"><input id="strobeToggle" type="checkbox" /> Strobe</label>
+        <label class="switch"><input id="fogToggle" type="checkbox" checked /> Fog / particles</label>
+      </aside>
+
+      <aside class="chat-panel">
+        <div class="react-row">
+          <button data-reaction="energyBurst">Energy Burst</button>
+          <button data-reaction="ufoBeam">UFO Beam</button>
+          <button data-reaction="cosmicBloom">Cosmic Bloom</button>
+          <button data-reaction="heartPulse">Heart Pulse</button>
+        </div>
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" maxlength="240" placeholder="Send a message" />
+          <button>Send</button>
+        </form>
+      </aside>
+
+      <div class="activity-dock">
+        <button data-emote="bounce">Bounce</button>
+        <button data-emote="spin">Spin</button>
+        <button data-emote="wiggle">Wiggle</button>
+        <button data-emote="float">Float</button>
+        <button id="sitButton">Sit</button>
+        <button data-emote="idle">Stand</button>
+      </div>
+
+      <div id="toastLayer" class="toast-layer"></div>
+      <div class="help-strip">WASD to explore. Drag to look. Use dance buttons or 1-4. Press E or Sit near the lounge couch.</div>
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

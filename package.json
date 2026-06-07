@@ -1,0 +1,18 @@
+{
+  "name": "neon-party-room",
+  "version": "0.1.0",
+  "description": "Self-hosted browser-based multiplayer 3D virtual event party game prototype.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "three": "^0.164.1"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}
